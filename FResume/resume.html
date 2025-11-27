@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resume — Joci G. Sajol</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #efe7e7;         /* pale header background */
+      --accent: #d9c8c8;     /* sidebar heading strip */
+      --muted: #7a6f6f;      /* gray text */
+      --text: #222;
+      --soft: #f6f2f2;
+      --shadow: rgba(0,0,0,0.06);
+      --accent-2: #e6dede;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:var(--text);
+      background: #fff;
+      padding:30px;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .resume {
+      max-width:1000px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      gap:28px;
+      background: white;
+      border:1px solid var(--accent-2);
+      box-shadow: 0 6px 18px var(--shadow);
+      overflow:hidden;
+    }
+
+    /* Left column (sidebar) */
+    .sidebar {
+      background: linear-gradient(#fff,#fff);
+      padding:24px;
+      border-right:1px solid var(--accent-2);
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+      min-height:100%;
+    }
+
+    .photo-wrap{
+      border:6px solid rgba(0,0,0,0.05);
+      padding:6px;
+      width:100%;
+      max-width:220px;
+      background:var(--soft);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+    }
+    .photo-wrap img{
+      display:block;
+      width:100%;
+      height:auto;
+      object-fit:cover;
+      aspect-ratio: 3/4;
+    }
+
+    .contact{
+      font-size:14px;
+      color:var(--muted);
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .contact div{ display:flex; gap:10px; align-items:flex-start; }
+    .contact strong{ color:var(--text); font-weight:600; }
+
+    .section-title {
+      display:inline-block;
+      background:var(--accent);
+      padding:8px 12px;
+      font-weight:700;
+      font-size:14px;
+      border-radius:4px;
+      color:#2b2b2b;
+      margin-top:6px;
+      width:fit-content;
+    }
+
+    .expertise, .language {
+      padding:8px 0 0 0;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.6;
+    }
+
+    .skill-list { display:flex; flex-direction:column; gap:6px; margin-top:8px; }
+    .skill-item{ background: #faf7f7; border-left:4px solid var(--accent-2); padding:8px 10px; border-radius:4px; }
+
+    /* Right column (main) */
+    .main {
+      padding:28px 36px;
+      background: linear-gradient(white, #fff);
+    }
+
+    .header {
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      margin-bottom:8px;
+    }
+    .name {
+      font-size:34px;
+      font-weight:800;
+      letter-spacing:1px;
+    }
+    .tagline{
+      color:var(--muted);
+      font-weight:500;
+      margin-top:6px;
+      text-transform:lowercase;
+    }
+
+    .profile {
+      display:flex;
+      gap:16px;
+      align-items:flex-start;
+      margin-top:8px;
+    }
+    .profile-text {
+      color:var(--muted);
+      line-height:1.6;
+      font-size:14px;
+    }
+
+    hr.section-sep{
+      border:0;
+      height:12px;
+      background: linear-gradient(90deg, transparent, var(--bg), transparent);
+      margin:22px 0;
+    }
+
+    .work, .education {
+      margin-top:6px;
+    }
+
+    .work-item{
+      margin-bottom:18px;
+      display:flex;
+      gap:14px;
+    }
+    .work-item .year{
+      width:48px;
+      color:var(--muted);
+      font-weight:600;
+    }
+    .work-item .details{
+      flex:1;
+    }
+    .work-item h4{
+      margin:0;
+      font-size:16px;
+      font-weight:700;
+    }
+    .work-item h4 small {
+      display:block;
+      font-weight:600;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .work-item ul{
+      margin:8px 0 0 18px;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.5;
+    }
+
+    .edu-item{
+      margin-bottom:12px;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .edu-item b{ color:var(--text) }
+
+    /* small screens */
+    @media (max-width:820px){
+      .resume{ grid-template-columns: 1fr; padding:0; }
+      .sidebar{flex-direction:row; gap:16px; align-items:flex-start; padding:14px}
+      .photo-wrap{max-width:110px}
+      .main{padding:18px}
+      .header{flex-direction:column; align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="resume" role="document" aria-label="Resume">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar" aria-label="Contact and skills">
+      <div class="photo-wrap" aria-hidden="true">
+        <!-- Replace 'resume.jpg' with your filename -->
+        <img src="joci.jpg" alt="joci sajol">
+      </div>
+
+      <div class="contact" aria-label="Contact information">
+        <div><strong>📞</strong><div>09515858914</div></div>
+        <div><strong>✉️</strong><div>sajoljoci4@gmail.com</div></div>
+        <div><strong>📍</strong><div>PNGC GK village Igtong 3, Rosario, Cavite</div></div>
+      </div>
+
+      <div>
+        <div class="section-title">Expertise</div>
+        <div class="expertise">
+          <div class="skill-list">
+            <div class="skill-item">Problem-Solving</div>
+            <div class="skill-item">Time management</div>
+            <div class="skill-item">Adaptability</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-title">Language</div>
+        <div class="language" style="margin-top:8px">
+          English<br>Tagalog
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT MAIN -->
+    <main class="main" aria-label="Main resume content">
+      <header class="header">
+        <div>
+          <div class="name">JOCI G. SAJOL</div>
+          <div class="tagline">seller</div>
+        </div>
+      </header>
+
+      <section class="profile" aria-labelledby="profile-heading">
+        <div style="font-size:20px; padding-top:2px;">👤</div>
+        <div>
+          <div id="profile-heading" class="section-title" style="background:transparent; padding:0; margin:0 0 8px 0; color:var(--muted); font-weight:700">Profile</div>
+          <p class="profile-text">
+            A motivated and responsible student assistant with strong organizational skills and a passion for helping others. Experienced in clerical work, file management, and providing support to both students and faculty. Dedicated to maintaining an efficient and welcoming office environment.
+          </p>
+        </div>
+      </section>
+
+      <hr class="section-sep" />
+
+      <section class="work" aria-labelledby="work-heading">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div style="font-size:18px; font-weight:700">📁</div>
+          <h3 id="work-heading" style="margin:0; font-size:18px; font-weight:700">Work Experience</h3>
+        </div>
+
+        <div class="work-item" style="margin-top:16px;">
+          <div class="year">2023</div>
+          <div class="details">
+            <h4>Student Assistant in San Sebastian de Cavite</h4>
+            <ul>
+              <li>Help assist the vice president of academic</li>
+              <li>Supports daily office operations by handling clerical tasks, organizing documents, and assisting students and faculty with their inquiries.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <hr style="height:10px;border:0;background:transparent;margin:10px 0;" />
+
+      <section class="education" aria-labelledby="edu-heading">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div style="font-size:18px; font-weight:700">🎓</div>
+          <h3 id="edu-heading" style="margin:0; font-size:18px; font-weight:700">Education</h3>
+        </div>
+
+        <div class="edu-item" style="margin-top:12px;">
+          <b>ELEMENTARY</b><br>
+          Bagbag 2 Elementary School<br>
+          <small class="muted">2012 - 2017</small>
+        </div>
+
+        <div class="edu-item">
+          <b>High School</b><br>
+          Bagbag 2 national highschool<br>
+          <small class="muted">2019 - 2021</small>
+        </div>
+
+        <div class="edu-item">
+          <b>Senior High School</b><br>
+          Rosario Institute<br>
+          <small class="muted">2021 - 2023</small>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>
